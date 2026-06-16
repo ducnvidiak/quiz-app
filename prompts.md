@@ -34,3 +34,39 @@ Cập nhật giao diện quiz-app sử dụng Bootstrap 5:
 - Feedback đúng/sai dùng alert-success / alert-danger
 - Nút Submit dùng btn-primary, nút Next dùng btn-success
 - Màn hình kết quả hiển thị điểm số to, rõ ràng ở giữa trang
+
+
+Design Quiz Component (Lab 4)
+- Import React, useState, useEffect, useContext từ 'react'
+- Khởi tạo state: currentQuestion, selectedAnswer, score, isFinished, feedback
+- Define questions: { question, answers: [], correctAnswer }
+
+User Input Functionality (Lab 4)
+- Tạo form nhập câu hỏi, đáp án, chọn đáp án đúng
+- useState để quản lý input: question, answers, correctAnswer
+- Validate trước khi add question vào quiz data
+- Reset form sau khi add thành công
+
+Display Questions with useEffect (Lab 4)
+- Dùng useEffect để sync displayQuestions khi quiz data thay đổi
+- Render câu hỏi: questions[currentQuestion].question
+- Render đáp án: map qua questions[currentQuestion].answers
+- Hiển thị "Question {number}"
+
+Check Answer with useContext (Lab 4)
+- Tạo QuizContext để chia sẻ selectedAnswer
+- useContext trong Question component lấy selectedAnswer
+- So sánh: selectedAnswer === questions[currentQuestion].correctAnswer
+- Hiển thị feedback: "Correct!" hoặc "Wrong! Answer is: X"
+- Update score nếu đúng
+
+Custom Hook & Provider (Lab 4)
+- Tạo useQuizContext custom hook với error handling
+- Tạo QuizProvider component để quản lý selectedAnswer
+- Question component dùng useQuizContext thay vì useContext trực tiếp
+
+Quiz Flow (Lab 4)
+- Submit: Check answer, show feedback, update score
+- Next: Move to next question, reset selectedAnswer
+- Restart: Reset all state to initial
+- Finish: Show Result with final score
