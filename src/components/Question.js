@@ -1,6 +1,9 @@
 import React from "react";
+import { useQuizContext } from "../contexts/QuizContext";
 
-const Question = ({ questionNumber, question, options, selectedAnswer, onSelectAnswer }) => {
+const Question = ({ questionNumber, question, options }) => {
+  const { selectedAnswer, setSelectedAnswer } = useQuizContext();
+
   return (
     <div>
       <h5 className="fw-bold">Question {questionNumber}</h5>
@@ -10,7 +13,7 @@ const Question = ({ questionNumber, question, options, selectedAnswer, onSelectA
           <li
             key={index}
             className={`list-group-item list-group-item-action ${selectedAnswer === option ? "active" : ""}`}
-            onClick={() => onSelectAnswer(option)}
+            onClick={() => setSelectedAnswer(option)}
             style={{ cursor: "pointer" }}
           >
             {option}
